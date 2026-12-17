@@ -35,7 +35,7 @@
     --grad-gold:linear-gradient(135deg,var(--gold),var(--gold-soft));
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;overflow-x:hidden;}
   body{
     margin:0;
     font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
@@ -72,14 +72,14 @@
   .center{text-align:center;margin-left:auto;margin-right:auto;}
 
   /* ---------- SCROLL REVEAL ---------- */
-  .reveal{opacity:0;transform:translateX(-64px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform;}
-  .reveal.r-right{transform:translateX(64px);}
-  .reveal.r-up{transform:translateY(38px);}
+  .reveal{opacity:0;transform:translateX(-88px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform;}
+  .reveal.r-right{transform:translateX(88px);}
+  .reveal.r-up{transform:translateY(42px);}
   .reveal.r-zoom{transform:scale(.92);}
-  .reveal.r-left{transform:translateX(-64px);}
+  .reveal.r-left{transform:translateX(-88px);}
   .reveal.in{opacity:1;transform:none;}
-  [data-stagger] > *{opacity:0;transform:translateX(-56px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);}
-  [data-stagger].s-right > *{transform:translateX(56px);}
+  [data-stagger] > *{opacity:0;transform:translateX(-72px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);}
+  [data-stagger].s-right > *{transform:translateX(72px);}
   [data-stagger].in > *{opacity:1;transform:none;}
   [data-stagger].in > *:nth-child(1){transition-delay:.05s;}
   [data-stagger].in > *:nth-child(2){transition-delay:.13s;}
@@ -87,8 +87,15 @@
   [data-stagger].in > *:nth-child(4){transition-delay:.29s;}
   [data-stagger].in > *:nth-child(5){transition-delay:.37s;}
   [data-stagger].in > *:nth-child(6){transition-delay:.45s;}
+  /* Even with "reduce motion", keep a gentle lateral slide (user explicitly wants the effect) */
   @media (prefers-reduced-motion:reduce){
-    .reveal,[data-stagger] > *{opacity:1!important;transform:none!important;transition:none;}
+    .reveal{transform:translateX(-20px);transition:opacity .5s ease, transform .5s ease;}
+    .reveal.r-right{transform:translateX(20px);}
+    .reveal.r-left{transform:translateX(-20px);}
+    .reveal.r-zoom{transform:scale(.97);}
+    [data-stagger] > *{transform:translateX(-18px);transition:opacity .45s ease, transform .45s ease;}
+    [data-stagger].s-right > *{transform:translateX(18px);}
+    .reveal.in,[data-stagger].in > *{transform:none;}
   }
 
   /* ---------- HEADER ---------- */
@@ -358,13 +365,36 @@
   .video-meta .comment-text{font-size:13px;}
 
   /* ---------- CERT BADGES ---------- */
-  .certs{background:linear-gradient(90deg,var(--teal-800),var(--teal-600));padding:56px 24px;}
-  .certs-row{display:flex;justify-content:center;align-items:center;gap:30px;flex-wrap:wrap;}
-  .cert-badge{
-    width:150px;height:auto;background:#fff;padding:16px 20px;border-radius:16px;
-    box-shadow:0 14px 30px rgba(0,0,0,.18);transition:transform .25s, box-shadow .25s;
+  .certs{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(640px 320px at 50% -30%, rgba(44,195,162,.2) 0%, transparent 60%),
+      linear-gradient(120deg,var(--teal-900),var(--teal-700));
+    padding:78px 24px;
   }
-  .cert-badge:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.26);}
+  .certs .head{text-align:center;margin-bottom:40px;}
+  .certs .head h3{font-family:'Fraunces',serif;color:#fff;font-size:32px;font-weight:600;margin:0;letter-spacing:-0.01em;}
+  .certs .head h3 .accent{background:linear-gradient(120deg,var(--mint),var(--gold-soft));-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic;}
+  .certs-panel{
+    max-width:880px;margin:0 auto;display:flex;align-items:stretch;justify-content:center;
+    background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:24px;
+    padding:30px 18px;backdrop-filter:blur(8px);
+    box-shadow:0 30px 70px rgba(5,26,22,.4), inset 0 1px 0 rgba(255,255,255,.08);
+  }
+  .cert-item{
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;
+    padding:8px 22px;position:relative;
+  }
+  .cert-item + .cert-item::before{
+    content:"";position:absolute;left:0;top:10%;height:80%;width:1px;
+    background:linear-gradient(180deg,transparent,rgba(230,184,78,.6),transparent);
+  }
+  .cert-badge{
+    width:120px;height:120px;object-fit:contain;background:#fff;padding:16px;border-radius:20px;
+    box-shadow:0 14px 30px rgba(0,0,0,.24);transition:transform .25s, box-shadow .25s;
+  }
+  .cert-badge:hover{transform:translateY(-7px);box-shadow:0 24px 46px rgba(0,0,0,.32);}
+  .cert-label{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;text-align:center;line-height:1.4;}
 
   /* ---------- PRICING ---------- */
   .pricing{padding:96px 24px;}
@@ -483,8 +513,10 @@
     h2.section-title{font-size:27px;}
     .formula h2{font-size:29px;}
     .wrap{padding:0 18px;}
-    .certs-row{gap:16px;}
-    .cert-badge{width:116px;padding:12px 16px;}
+    .certs-panel{flex-direction:column;gap:26px;padding:26px 18px;max-width:300px;}
+    .cert-item{padding:0;}
+    .cert-item + .cert-item::before{left:50%;top:-14px;transform:translateX(-50%);width:66%;height:1px;background:linear-gradient(90deg,transparent,rgba(230,184,78,.6),transparent);}
+    .cert-badge{width:112px;height:112px;}
     .ways-grid{grid-template-columns:1fr;}
     .reviews-summary{padding:24px;}
     /* gentler slide on small phones */
@@ -738,10 +770,23 @@
 
 <!-- ================= CERT BADGES ================= -->
 <section class="certs">
-  <div class="certs-row reveal r-right s-right" data-stagger>
-    <img class="cert-badge" src="assets/badge-gmp.png" alt="Good Manufacturing Practice">
-    <img class="cert-badge" src="assets/badge-fda.png" alt="Registered FDA Facility">
-    <img class="cert-badge" src="assets/badge-usa.png" alt="Foreign and Domestic USA Ingredients">
+  <div class="head reveal r-right">
+    <div class="eyebrow light center">Certified Quality</div>
+    <h3>Trusted &amp; <span class="accent">Certified</span></h3>
+  </div>
+  <div class="certs-panel reveal r-right s-right" data-stagger>
+    <div class="cert-item">
+      <img class="cert-badge" src="assets/badge-gmp.png" alt="Good Manufacturing Practice">
+      <div class="cert-label">GMP Certified</div>
+    </div>
+    <div class="cert-item">
+      <img class="cert-badge" src="assets/badge-fda.png" alt="Registered FDA Facility">
+      <div class="cert-label">FDA-Registered Facility</div>
+    </div>
+    <div class="cert-item">
+      <img class="cert-badge" src="assets/badge-usa.png" alt="Foreign and Domestic USA Ingredients">
+      <div class="cert-label">USA Ingredients</div>
+    </div>
   </div>
 </section>
 
@@ -985,13 +1030,19 @@
   const onScroll = ()=> header.classList.toggle('scrolled', window.scrollY > 20);
   onScroll(); window.addEventListener('scroll', onScroll, {passive:true});
 
-  // ---------- Scroll reveal ----------
-  const io = new IntersectionObserver((entries)=>{
-    entries.forEach(e=>{
-      if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, {threshold:0.14, rootMargin:'0px 0px -8% 0px'});
-  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  // ---------- Scroll reveal (lateral) ----------
+  const revealEls = document.querySelectorAll('.reveal');
+  if('IntersectionObserver' in window){
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{
+        if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:0.08, rootMargin:'0px 0px -6% 0px'});
+    revealEls.forEach(el=>io.observe(el));
+  } else {
+    // Fallback: no observer support → just show everything
+    revealEls.forEach(el=>el.classList.add('in'));
+  }
 
   // ---------- FAQ accordion ----------
   document.querySelectorAll('.faq-item').forEach(item=>{
