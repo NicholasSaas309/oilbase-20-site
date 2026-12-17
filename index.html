@@ -72,13 +72,14 @@
   .center{text-align:center;margin-left:auto;margin-right:auto;}
 
   /* ---------- SCROLL REVEAL ---------- */
-  .reveal{opacity:0;transform:translateY(34px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform;}
-  .reveal.in{opacity:1;transform:none;}
-  .reveal.r-left{transform:translateX(-44px);}
-  .reveal.r-right{transform:translateX(44px);}
+  .reveal{opacity:0;transform:translateX(-64px);transition:opacity .85s cubic-bezier(.2,.7,.2,1),transform .85s cubic-bezier(.2,.7,.2,1);will-change:opacity,transform;}
+  .reveal.r-right{transform:translateX(64px);}
+  .reveal.r-up{transform:translateY(38px);}
   .reveal.r-zoom{transform:scale(.92);}
-  .reveal.in.r-left,.reveal.in.r-right,.reveal.in.r-zoom{transform:none;}
-  [data-stagger] > *{opacity:0;transform:translateY(30px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1);}
+  .reveal.r-left{transform:translateX(-64px);}
+  .reveal.in{opacity:1;transform:none;}
+  [data-stagger] > *{opacity:0;transform:translateX(-56px);transition:opacity .75s cubic-bezier(.2,.7,.2,1),transform .75s cubic-bezier(.2,.7,.2,1);}
+  [data-stagger].s-right > *{transform:translateX(56px);}
   [data-stagger].in > *{opacity:1;transform:none;}
   [data-stagger].in > *:nth-child(1){transition-delay:.05s;}
   [data-stagger].in > *:nth-child(2){transition-delay:.13s;}
@@ -358,9 +359,12 @@
 
   /* ---------- CERT BADGES ---------- */
   .certs{background:linear-gradient(90deg,var(--teal-800),var(--teal-600));padding:56px 24px;}
-  .certs-row{display:flex;justify-content:center;align-items:center;gap:56px;flex-wrap:wrap;}
-  .cert-badge{width:104px;height:auto;filter:brightness(0) invert(1);opacity:.9;transition:transform .25s, opacity .25s;}
-  .cert-badge:hover{transform:translateY(-4px);opacity:1;}
+  .certs-row{display:flex;justify-content:center;align-items:center;gap:30px;flex-wrap:wrap;}
+  .cert-badge{
+    width:150px;height:auto;background:#fff;padding:16px 20px;border-radius:16px;
+    box-shadow:0 14px 30px rgba(0,0,0,.18);transition:transform .25s, box-shadow .25s;
+  }
+  .cert-badge:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.26);}
 
   /* ---------- PRICING ---------- */
   .pricing{padding:96px 24px;}
@@ -467,6 +471,26 @@
     .reviews-summary{flex-direction:column;gap:28px;}
     .review-head-row{flex-direction:column;gap:4px;}
     .review-row{gap:12px;}
+    /* keep the lateral reveal dynamic but smaller on tablets/phones */
+    .reveal{transform:translateX(-40px);}
+    .reveal.r-right,[data-stagger].s-right > *{transform:translateX(40px);}
+    .reveal.r-left,[data-stagger] > *{transform:translateX(-40px);}
+    .reveal.r-zoom{transform:scale(.94);}
+    .reveal.in,[data-stagger].in > *{transform:none;}
+  }
+  @media (max-width:560px){
+    .hero-copy h1{font-size:34px;}
+    h2.section-title{font-size:27px;}
+    .formula h2{font-size:29px;}
+    .wrap{padding:0 18px;}
+    .certs-row{gap:16px;}
+    .cert-badge{width:116px;padding:12px 16px;}
+    .ways-grid{grid-template-columns:1fr;}
+    .reviews-summary{padding:24px;}
+    /* gentler slide on small phones */
+    .reveal,.reveal.r-left,[data-stagger] > *{transform:translateX(-26px);}
+    .reveal.r-right,[data-stagger].s-right > *{transform:translateX(26px);}
+    .reveal.in,[data-stagger].in > *{transform:none;}
   }
 </style>
 </head>
@@ -624,13 +648,13 @@
 
 <!-- ================= FIVE WAYS ================= -->
 <section class="five-ways soft">
-  <div class="wrap center reveal">
+  <div class="wrap center reveal r-right">
     <div class="eyebrow center">Daily Care, Made Simple</div>
     <h2 class="section-title">Five Ways Oilbase-20 <span class="accent">Fits Your Day</span></h2>
     <p class="section-sub">A straightforward oil designed to complement a consistent nail &amp; cuticle grooming routine.</p>
   </div>
   <div class="wrap">
-    <div class="ways-grid reveal" data-stagger>
+    <div class="ways-grid reveal r-right s-right" data-stagger>
       <div class="way-card"><div class="way-num">01</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Nail Conditioning</h3><p>An advanced blend created to condition nails and reduce the look of brittleness.</p></div>
       <div class="way-card"><div class="way-num">02</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Cuticle Care</h3><p>Helps soften and nourish the skin around the nail for a neat, cared-for edge.</p></div>
       <div class="way-card"><div class="way-num">03</div><div class="way-check"><svg viewBox="0 0 24 24" fill="none"><path d="M5 12.5l4.5 4.5L19 7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></div><h3>Quick Absorption</h3><p>Lightweight and fast-absorbing, with long-lasting comfort and no greasy residue.</p></div>
@@ -714,7 +738,7 @@
 
 <!-- ================= CERT BADGES ================= -->
 <section class="certs">
-  <div class="certs-row reveal" data-stagger>
+  <div class="certs-row reveal r-right s-right" data-stagger>
     <img class="cert-badge" src="assets/badge-gmp.png" alt="Good Manufacturing Practice">
     <img class="cert-badge" src="assets/badge-fda.png" alt="Registered FDA Facility">
     <img class="cert-badge" src="assets/badge-usa.png" alt="Foreign and Domestic USA Ingredients">
@@ -723,13 +747,13 @@
 
 <!-- ================= PRICING ================= -->
 <section class="pricing soft" id="pricing">
-  <div class="wrap center reveal">
+  <div class="wrap center reveal r-right">
     <div class="eyebrow center">Today's Offers</div>
     <h2 class="section-title">Choose Your <span class="accent">Oilbase-20 Supply</span></h2>
     <p class="section-sub">Every order is protected by our 60-day satisfaction guarantee.</p>
   </div>
   <div class="wrap">
-    <div class="plans reveal" data-stagger>
+    <div class="plans reveal r-right s-right" data-stagger>
       <div class="plan">
         <div class="plan-tag">STARTER PACK</div>
         <div class="plan-body">
@@ -922,7 +946,7 @@
     <div class="eyebrow center">Good to Know</div>
     <h2 class="section-title">Frequently Asked <span class="accent">Questions</span></h2>
   </div>
-  <div class="faq-list reveal" data-stagger id="faqList">
+  <div class="faq-list reveal r-right s-right" data-stagger id="faqList">
     <div class="faq-item">
       <button class="faq-q">What is Oilbase-20? <span class="plus">+</span></button>
       <div class="faq-a"><p>Oilbase-20 is a lightweight daily nail &amp; cuticle oil that conditions nails and the surrounding skin to support a cleaner, stronger-looking, well-groomed appearance.</p></div>
