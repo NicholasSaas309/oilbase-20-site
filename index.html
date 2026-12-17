@@ -382,19 +382,25 @@
     box-shadow:0 30px 70px rgba(5,26,22,.4), inset 0 1px 0 rgba(255,255,255,.08);
   }
   .cert-item{
-    flex:1;display:flex;flex-direction:column;align-items:center;gap:16px;
+    flex:1;display:flex;flex-direction:column;align-items:center;gap:18px;
     padding:8px 22px;position:relative;
   }
   .cert-item + .cert-item::before{
     content:"";position:absolute;left:0;top:10%;height:80%;width:1px;
     background:linear-gradient(180deg,transparent,rgba(230,184,78,.6),transparent);
   }
-  .cert-badge{
-    width:120px;height:120px;object-fit:contain;background:#fff;padding:16px;border-radius:20px;
-    box-shadow:0 14px 30px rgba(0,0,0,.24);transition:transform .25s, box-shadow .25s;
+  .cert-item::after{
+    content:"";position:absolute;top:0;left:50%;transform:translateX(-50%);
+    width:150px;height:150px;border-radius:50%;z-index:0;pointer-events:none;
+    background:radial-gradient(circle,rgba(127,227,205,.22) 0%, rgba(127,227,205,0) 68%);
   }
-  .cert-badge:hover{transform:translateY(-7px);box-shadow:0 24px 46px rgba(0,0,0,.32);}
-  .cert-label{color:var(--mint);font-size:12px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;text-align:center;line-height:1.4;}
+  .cert-badge{
+    position:relative;z-index:1;width:132px;height:auto;object-fit:contain;
+    filter:drop-shadow(0 12px 22px rgba(0,0,0,.4));
+    transition:transform .3s cubic-bezier(.2,.7,.2,1), filter .3s;
+  }
+  .cert-badge:hover{transform:translateY(-8px) scale(1.05);filter:drop-shadow(0 20px 34px rgba(0,0,0,.5));}
+  .cert-label{position:relative;z-index:1;color:var(--mint);font-size:12.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;text-align:center;line-height:1.4;}
 
   /* ---------- PRICING ---------- */
   .pricing{padding:96px 24px;}
@@ -516,7 +522,7 @@
     .certs-panel{flex-direction:column;gap:26px;padding:26px 18px;max-width:300px;}
     .cert-item{padding:0;}
     .cert-item + .cert-item::before{left:50%;top:-14px;transform:translateX(-50%);width:66%;height:1px;background:linear-gradient(90deg,transparent,rgba(230,184,78,.6),transparent);}
-    .cert-badge{width:112px;height:112px;}
+    .cert-badge{width:120px;height:auto;}
     .ways-grid{grid-template-columns:1fr;}
     .reviews-summary{padding:24px;}
     /* gentler slide on small phones */
@@ -776,15 +782,15 @@
   </div>
   <div class="certs-panel reveal r-right s-right" data-stagger>
     <div class="cert-item">
-      <img class="cert-badge" src="assets/badge-gmp.png" alt="Good Manufacturing Practice">
+      <img class="cert-badge" src="assets/badge-gmp-t.png" alt="Good Manufacturing Practice">
       <div class="cert-label">GMP Certified</div>
     </div>
     <div class="cert-item">
-      <img class="cert-badge" src="assets/badge-fda.png" alt="Registered FDA Facility">
+      <img class="cert-badge" src="assets/badge-fda-t.png" alt="Registered FDA Facility">
       <div class="cert-label">FDA-Registered Facility</div>
     </div>
     <div class="cert-item">
-      <img class="cert-badge" src="assets/badge-usa.png" alt="Foreign and Domestic USA Ingredients">
+      <img class="cert-badge" src="assets/badge-usa-t.png" alt="Foreign and Domestic USA Ingredients">
       <div class="cert-label">USA Ingredients</div>
     </div>
   </div>
